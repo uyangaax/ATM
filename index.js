@@ -38,7 +38,7 @@ const logger = (req, res, next) => {
 const checkCard = (req, res, next) => {
   const card = cards.find((c) => c.number === req.body.number);
   if (!card) {
-    return res.status(401).json({ errorMessage: "Карт олдсонгүй" });
+    return res.status(401).json({ errorMessage: "card oldsongu" });
   }
   req.card = card;
   next();
@@ -48,13 +48,13 @@ const checkPin = (req, res, next) => {
   const card = req.card;
 
   if (card.locked) {
-    return res.status(403).json({ errorMessage: "Карт түгжигдсэн байна" });
+    return res.status(403).json({ errorMessage: "card tugjigdsen" });
   }
 
   if (req.body.pin !== card.pin) {
     card.pinReq++;
     if (card.pinReq >= 3) card.locked = true;
-    return res.status(401).json({ errorMessage: "PIN код буруу байна" });
+    return res.status(401).json({ errorMessage: "pin code buruu bn" });
   }
 
   card.pinReq = 0;
@@ -64,14 +64,14 @@ const checkPin = (req, res, next) => {
 const checkAmount = (req, res, next) => {
   const amount = req.body.amount;
   if (typeof amount !== "number" || amount <= 0) {
-    return res.status(400).json({ errorMessage: "Мөнгөн дүн буруу байна" });
+    return res.status(400).json({ errorMessage: "Mundun dun buruu" });
   }
   next();
 };
 
 const checkBalance = (req, res, next) => {
   if (req.card.balance < req.body.amount) {
-    return res.status(400).json({ errorMessage: "Үлдэгдэл хүрэлцэхгүй байна" });
+    return res.status(400).json({ errorMessage: "uldegdel hureltsengu" });
   }
   next();
 };
